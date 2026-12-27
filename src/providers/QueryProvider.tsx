@@ -8,6 +8,7 @@ import {
   QueryClientProvider,
 } from "@tanstack/react-query";
 import { ReactQueryStreamedHydration } from "@tanstack/react-query-next-experimental";
+import { Toaster } from "@/components/ui/toast";
 
 function makeQueryClient() {
   return new QueryClient({
@@ -50,7 +51,10 @@ export default function QueryProviders({
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ReactQueryStreamedHydration>{children}</ReactQueryStreamedHydration>
+      <ReactQueryStreamedHydration>
+        {children}
+        <Toaster />
+      </ReactQueryStreamedHydration>
     </QueryClientProvider>
   );
 }

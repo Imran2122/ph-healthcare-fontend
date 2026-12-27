@@ -28,7 +28,7 @@ async function refreshTokenMiddleware(refreshToken: string): Promise<boolean> {
 
 export async function proxy(request: NextRequest) {
   try {
-    console.log(request);
+
     const { pathname } = request.nextUrl;
     const accessToken = request.cookies.get("accessToken")?.value;
     const refreshToken = request.cookies.get("refreshToken")?.value;

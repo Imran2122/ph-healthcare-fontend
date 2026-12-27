@@ -10,8 +10,11 @@ if (!API_BASE_URL) {
   throw new Error("API URL not defined");
 }
 
-async function tryRefreshToken(refreshToken: string): Promise<void> {
-  if (!isTokenExpiringSoon(refreshToken)) {
+async function tryRefreshToken(
+  accessToken: string,
+  refreshToken: string,
+): Promise<void> {
+  if (!(await isTokenExpiringSoon(accessToken))) {
     return;
   }
   const requestHeader = await headers();
@@ -34,7 +37,7 @@ const axiosInstance = async () => {
   const refreshToken = cookiesStore.get("refreshToken")?.value;
 
   if (accessToken && refreshToken) {
-    await tryRefreshToken(accessToken);
+    await tryRefreshToken(accessToken, refreshToken);
   }
 
   const cookieHeader = cookiesStore
@@ -55,6 +58,7 @@ const axiosInstance = async () => {
 export interface APiRequestOptions {
   params?: Record<string, unknown>;
   headers?: Record<string, string>;
+  logErrors?: boolean;
 }
 
 // GET Request
@@ -71,7 +75,9 @@ const httpGet = async <TData>(
 
     return response.data;
   } catch (error) {
-    console.error(`GET Request to ${endpoint} failed`, error);
+    if (options?.logErrors !== false) {
+      console.error(`GET Request to ${endpoint} failed`, error);
+    }
     throw error;
   }
 };

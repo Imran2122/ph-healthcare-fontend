@@ -6,7 +6,7 @@ import React from "react";
 type AppFieldProps = {
   field: AnyFieldApi;
   label: string;
-  type?: "text" | "email" | "password" | "number";
+  type?: "text" | "email" | "password" | "number" | "url";
   placeholder?: string;
   append?: React.ReactNode;
   prepend?: React.ReactNode;
