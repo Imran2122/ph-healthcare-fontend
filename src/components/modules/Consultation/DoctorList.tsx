@@ -1,17 +1,18 @@
 "use client";
-import { getDoctors } from "@/app/(commonLayout)/consultation/_action";
+import { getDoctors } from "@/services/doctor.services";
+import { IDoctor } from "@/types/doctor.type.type";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
 
 const DoctorList = () => {
   const { data } = useQuery({
     queryKey: ["doctors"],
-    queryFn: getDoctors,
+    queryFn: () => getDoctors(""),
   });
 
   return (
     <div>
-      {data.data.map((doctor: any) => (
+      {data?.data.map((doctor: IDoctor) => (
         <div key={doctor.id}>{doctor.name}</div>
       ))}
     </div>
